@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#13202a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>จับยามสามตา</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>จับยามสามตา</h1>
+  <span class="sub">Third-Eye Divination</span>
+</header>
+
+<section class="today" aria-live="polite">
+  <div class="moon" id="moon" aria-hidden="true"></div>
+  <div class="today-text">
+    <div class="thai-date" id="thaiDate"></div>
+    <div class="lunar" id="lunar"></div>
+  </div>
+</section>
+
+<section class="verdict" id="verdict" aria-live="polite">
+  <div class="verdict-word" id="verdictWord"></div>
+  <div class="verdict-note" id="verdictNote"></div>
+</section>
+
+<section class="dirs">
+  <div class="dir main"><div class="dir-tag">ทิศหลัก</div><div class="dir-name" id="mainName"></div><div class="dir-desc" id="mainDesc"></div></div>
+  <div class="dir sec"><div class="dir-tag">ทิศรอง</div><div class="dir-name" id="secName"></div><div class="dir-desc" id="secDesc"></div></div>
+</section>
+
+<section class="level">
+  <div class="sticks" id="sticks" role="img" aria-label="ระดับความยากง่าย"></div>
+  <div class="level-text">
+    <div class="level-title" id="levelTitle"></div>
+    <div class="level-detail" id="levelDetail"></div>
+  </div>
+</section>
+
+<section class="compass-wrap">
+  <svg id="compass" viewBox="-130 -118 260 236" role="img" aria-label="แผนผังทิศทั้ง 8"></svg>
+</section>
+
+<section class="table-wrap">
+  <div class="row" id="tblNum"></div>
+  <div class="row" id="tblRes"></div>
+</section>
+
+<section class="controls">
+  <label>ถามวันที่
+    <input type="date" id="dateInput">
+  </label>
+  <button type="button" id="todayBtn">วันนี้</button>
+</section>
+
+<details class="manual">
+  <summary>ระบุข้างขึ้น/ข้างแรมเอง</summary>
+  <p class="hint">ใช้เมื่อปฏิทินที่คุณถือต่างจากที่โปรแกรมคำนวณ</p>
+  <div class="manual-row">
+    <select id="manPhase" aria-label="ข้างขึ้นหรือข้างแรม">
+      <option value="">ใช้ค่าที่คำนวณ</option>
+      <option value="up">ขึ้น</option>
+      <option value="down">แรม</option>
+    </select>
+    <select id="manNum" aria-label="ค่ำ"></select>
+    <span>ค่ำ</span>
+  </div>
+</details>
+
+<footer>
+  คำนวณข้างขึ้น-แรมแบบประมาณตามค่าเฉลี่ยของดวงจันทร์ (นับวันใหม่ตอนรุ่งเช้า) อาจคลาดเคลื่อนได้ 1 วัน ควรเทียบกับปฏิทินไทย ทำนายตามความเชื่อโบราณ เพื่อประกอบการตัดสินใจเท่านั้น
+<div class="credit">สร้างโดย ธีราทัต ศุทัชกาญจณ์</div>
+</footer>
+<script src="app.js"></script>
+<script>if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{});}</script>
+</body>
+</html>
